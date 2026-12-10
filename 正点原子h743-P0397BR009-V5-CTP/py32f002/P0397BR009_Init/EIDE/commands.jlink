@@ -1,0 +1,6 @@
+r
+halt
+loadfile "Project\P0397BR009_Init.hex"
+r
+go
+exit

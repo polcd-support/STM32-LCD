@@ -1,0 +1,6 @@
+r
+halt
+loadfile "Project\P050FWB01_Init.hex"
+r
+go
+exit
