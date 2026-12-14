@@ -1,0 +1,37 @@
+ST7789T3  2.8寸 BOE 半反半透 (P028BFT01-40)  240x320
+16-bit 8080 MCU interface (FSMC). RGB/VSYNC registers (B0h/B1h) omitted.
+
+    //    ST7789T3 + 2.8寸 BOE 半反半透 (P028BFT01-40, 240x320) 初始化序列
+    //    16位 8080 MCU 接口（FSMC）；不写 B0h/B1h（RGB/VSYNC 专用）和 C0h/D6h
+    WriteComm(0x11);            //Sleep out
+    delay_ms(120);
+
+    WriteComm(0x36);    WriteData(0x00);    //MADCTL: 竖屏, 不镜像
+    WriteComm(0x3A);    WriteData(0x05);    //16bit/pixel (RGB565)
+
+    WriteComm(0xB2);    //Porch control
+    WriteData(0x0C);    WriteData(0x0C);    WriteData(0x00);
+    WriteData(0x33);    WriteData(0x33);
+
+    WriteComm(0xB7);    WriteData(0x35);    //Gate control (ST7789 标准值)
+    WriteComm(0xBB);    WriteData(0x32);    //VCOM = 1.35V (ST7789 标准值)
+    WriteComm(0xC2);    WriteData(0x01);    //Power control 3
+    WriteComm(0xC3);    WriteData(0x15);    //Power control 4 (ST7789 标准值)
+    WriteComm(0xC4);    WriteData(0x20);    //Power control 5
+    WriteComm(0xC6);    WriteData(0x0F);    //60Hz
+    WriteComm(0xD0);    WriteData(0xA4);    WriteData(0xA1);
+
+    WriteComm(0xE0);    //P-Gamma (BOE原厂值)
+    WriteData(0xF0);    WriteData(0x14);    WriteData(0x1F);    WriteData(0x15);
+    WriteData(0x12);    WriteData(0x11);    WriteData(0x42);    WriteData(0x55);
+    WriteData(0x54);    WriteData(0x08);    WriteData(0x1B);    WriteData(0x1B);
+    WriteData(0x24);    WriteData(0x3F);
+
+    WriteComm(0xE1);    //N-Gamma (BOE原厂值)
+    WriteData(0xF0);    WriteData(0x07);    WriteData(0x1D);    WriteData(0x07);
+    WriteData(0x08);    WriteData(0x3F);    WriteData(0x41);    WriteData(0x54);
+    WriteData(0x53);    WriteData(0x1E);    WriteData(0x1D);    WriteData(0x18);
+    WriteData(0x21);    WriteData(0x3F);
+
+    WriteComm(0x21);    //Display inversion on
+    WriteComm(0x29);    //Display on
